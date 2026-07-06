@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Essential Needs | Digital Assets for Professionals</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-primary-fixed": "#131b2e",
+                "primary": "#000000",
+                "on-secondary-fixed-variant": "#004395",
+                "primary-fixed": "#dae2fd",
+                "primary-container": "#131b2e",
+                "on-secondary-fixed": "#001a42",
+                "on-tertiary-fixed-variant": "#444749",
+                "on-primary": "#ffffff",
+                "tertiary-fixed": "#e0e3e5",
+                "background": "#f8f9ff",
+                "secondary": "#0058be",
+                "on-tertiary-fixed": "#191c1e",
+                "on-tertiary": "#ffffff",
+                "primary-fixed-dim": "#bec6e0",
+                "secondary-container": "#2170e4",
+                "secondary-fixed": "#d8e2ff",
+                "on-error": "#ffffff",
+                "on-tertiary-container": "#818486",
+                "surface-dim": "#cbdbf5",
+                "surface-container-low": "#eff4ff",
+                "on-background": "#0b1c30",
+                "inverse-on-surface": "#eaf1ff",
+                "secondary-fixed-dim": "#adc6ff",
+                "surface-container-highest": "#d3e4fe",
+                "on-primary-fixed-variant": "#3f465c",
+                "surface-container": "#e5eeff",
+                "on-error-container": "#93000a",
+                "on-secondary": "#ffffff",
+                "tertiary": "#000000",
+                "on-secondary-container": "#fefcff",
+                "inverse-surface": "#213145",
+                "on-surface": "#0b1c30",
+                "surface-bright": "#f8f9ff",
+                "tertiary-container": "#191c1e",
+                "surface-tint": "#565e74",
+                "error-container": "#ffdad6",
+                "tertiary-fixed-dim": "#c4c7c9",
+                "error": "#ba1a1a",
+                "inverse-primary": "#bec6e0",
+                "outline-variant": "#c6c6cd",
+                "surface": "#f8f9ff",
+                "outline": "#76777d",
+                "surface-variant": "#d3e4fe",
+                "surface-container-lowest": "#ffffff",
+                "on-primary-container": "#7c839b",
+                "on-surface-variant": "#45464d",
+                "surface-container-high": "#dce9ff"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "unit": "8px",
+                "section-gap": "80px",
+                "margin-mobile": "20px",
+                "margin-desktop": "64px",
+                "gutter": "24px",
+                "container-max": "1280px"
+            },
+            "fontFamily": {
+                "display-lg-mobile": ["Inter"],
+                "body-md": ["Inter"],
+                "display-lg": ["Inter"],
+                "headline-sm": ["Inter"],
+                "headline-md": ["Inter"],
+                "label-caps": ["JetBrains Mono"],
+                "button-text": ["Inter"],
+                "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                "display-lg-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "headline-md": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                "button-text": ["16px", {"lineHeight": "20px", "fontWeight": "600"}],
+                "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .natural-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .natural-shadow:hover {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+            transform: translateY(-4px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-container/80 backdrop-blur-md border-b border-outline-variant/30 dark:border-outline/20">
+<div class="flex justify-between items-center h-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="flex items-center gap-12">
+<a class="font-display-lg text-display-lg-mobile md:text-display-lg tracking-tight text-primary dark:text-primary-fixed" href="#">
+                    Essential Needs
+                </a>
+<div class="hidden md:flex gap-8">
+<!-- Semantic Mapping: Home is active -->
+<a class="font-body-md text-body-md text-secondary dark:text-secondary-fixed border-b-2 border-secondary dark:border-secondary-fixed pb-1" href="#">Home</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-primary-container hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Products</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-primary-container hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">About</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-primary-container hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">FAQ</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-primary-container hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Contact</a>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="hidden lg:block bg-primary text-on-primary px-6 py-2 rounded-lg font-button-text text-button-text scale-95 active:scale-90 transition-transform">
+                    Admin Dashboard
+                </button>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary cursor-pointer hover:bg-surface-container-low p-2 rounded-full transition-all" data-icon="shopping_cart">shopping_cart</span>
+<span class="material-symbols-outlined text-primary cursor-pointer hover:bg-surface-container-low p-2 rounded-full transition-all" data-icon="person">person</span>
+</div>
+</div>
+</div>
+</nav>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative min-h-[819px] flex items-center overflow-hidden">
+
+<div class="relative z-10 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop w-full py-20">
+<div class="max-w-3xl">
+<span class="font-label-caps text-label-caps text-secondary mb-4 block tracking-widest uppercase">Premium Digital Assets</span>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-6 leading-tight">
+                        Unlock Professional <br/>Digital Assets
+                    </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-2xl">
+                        A curated marketplace for tools that empower QA engineers, Data scientists, and AI researchers. High-precision templates for excellence in the digital age.
+                    </p>
+<div class="flex flex-wrap gap-4">
+<button class="bg-primary text-on-primary px-8 py-4 rounded-lg font-button-text text-button-text flex items-center gap-2 hover:translate-y-[-2px] transition-all shadow-lg shadow-primary/10">
+                            Explore Products
+                            <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<button class="bg-transparent border border-outline px-8 py-4 rounded-lg font-button-text text-button-text hover:bg-surface-container-low transition-all">
+                            View All Categories
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Categories Grid (Bento Style) -->
+<section class="py-section-gap max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="mb-12 flex justify-between items-end">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary">Browse Categories</h2>
+<p class="text-on-surface-variant mt-2">Specialized tools for every technical discipline.</p>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-gutter">
+<!-- Category Cards -->
+<div class="glass-panel p-6 rounded-xl flex flex-col items-center justify-center text-center gap-4 hover:border-secondary transition-all group cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-on-secondary transition-all">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+</div>
+<span class="font-label-caps text-label-caps">AI Prompt</span>
+</div>
+<div class="glass-panel p-6 rounded-xl flex flex-col items-center justify-center text-center gap-4 hover:border-secondary transition-all group cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-on-secondary transition-all">
+<span class="material-symbols-outlined" data-icon="verified">verified</span>
+</div>
+<span class="font-label-caps text-label-caps">QA Resources</span>
+</div>
+<div class="glass-panel p-6 rounded-xl flex flex-col items-center justify-center text-center gap-4 hover:border-secondary transition-all group cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-on-secondary transition-all">
+<span class="material-symbols-outlined" data-icon="query_stats">query_stats</span>
+</div>
+<span class="font-label-caps text-label-caps">Power BI</span>
+</div>
+<div class="glass-panel p-6 rounded-xl flex flex-col items-center justify-center text-center gap-4 hover:border-secondary transition-all group cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-on-secondary transition-all">
+<span class="material-symbols-outlined" data-icon="database">database</span>
+</div>
+<span class="font-label-caps text-label-caps">SQL</span>
+</div>
+<div class="glass-panel p-6 rounded-xl flex flex-col items-center justify-center text-center gap-4 hover:border-secondary transition-all group cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-on-secondary transition-all">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+</div>
+<span class="font-label-caps text-label-caps">Dashboard</span>
+</div>
+<div class="glass-panel p-6 rounded-xl flex flex-col items-center justify-center text-center gap-4 hover:border-secondary transition-all group cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-on-secondary transition-all">
+<span class="material-symbols-outlined" data-icon="palette">palette</span>
+</div>
+<span class="font-label-caps text-label-caps">Canva</span>
+</div>
+<div class="glass-panel p-6 rounded-xl flex flex-col items-center justify-center text-center gap-4 hover:border-secondary transition-all group cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-on-secondary transition-all">
+<span class="material-symbols-outlined" data-icon="auto_stories">auto_stories</span>
+</div>
+<span class="font-label-caps text-label-caps">Ebook</span>
+</div>
+<div class="glass-panel p-6 rounded-xl flex flex-col items-center justify-center text-center gap-4 hover:border-secondary transition-all group cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-on-secondary transition-all">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+</div>
+<span class="font-label-caps text-label-caps">Template</span>
+</div>
+<div class="glass-panel p-6 rounded-xl flex flex-col items-center justify-center text-center gap-4 hover:border-secondary transition-all group cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-on-secondary transition-all">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+</div>
+<span class="font-label-caps text-label-caps">Notion</span>
+</div>
+<div class="glass-panel p-6 rounded-xl flex flex-col items-center justify-center text-center gap-4 hover:border-secondary transition-all group cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-on-secondary transition-all">
+<span class="material-symbols-outlined" data-icon="table_chart">table_chart</span>
+</div>
+<span class="font-label-caps text-label-caps">Excel</span>
+</div>
+<div class="glass-panel p-6 rounded-xl flex flex-col items-center justify-center text-center gap-4 hover:border-secondary transition-all group cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-on-secondary transition-all">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+</div>
+<span class="font-label-caps text-label-caps">Automation</span>
+</div>
+<div class="glass-panel p-6 rounded-xl flex flex-col items-center justify-center text-center gap-4 hover:border-secondary transition-all group cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-on-secondary transition-all">
+<span class="material-symbols-outlined" data-icon="more_horiz">more_horiz</span>
+</div>
+<span class="font-label-caps text-label-caps">View More</span>
+</div>
+</div>
+</section>
+<!-- Featured Product Spotlight -->
+<section class="py-section-gap bg-surface-container-lowest">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="flex flex-col lg:flex-row items-center gap-16">
+<div class="w-full lg:w-1/2 relative">
+<div class="absolute -top-6 -left-6 bg-secondary text-on-secondary px-6 py-2 rounded-full font-label-caps text-label-caps z-20">Best Seller</div>
+<div class="aspect-square bg-surface-container-high rounded-2xl overflow-hidden natural-shadow border border-outline-variant/30">
+<img class="w-full h-full object-cover transform hover:scale-105 transition-transform duration-700" data-alt="A clean, minimalist workspace featuring a high-end laptop displaying a complex and beautiful Power BI dashboard with sleek charts and dark mode aesthetic. The room is softly lit with professional studio lighting, emphasizing a modern tech workspace environment. Minimalist decor and high-tech equipment create an atmosphere of precision and professional reliability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCP5yf0lSCBojDuZLYlnwoMWRAkKAFw5PSoZa2P70XfwfNjPjS2CIGnyWLDTn37FSp2hHaAJCjKgmWgOKgPKAf-OHwoiAYPosTi5sgFJidOMBFdU0tI1AjeRYM3WLdfa_1MbuyTEA4Cpt8-Sq1Jibtu_zyKRtgSbMitOCJyAwZFd1z05YbQV3-sicXfxnUoLBiakT0MG40I8p7JildwsDyLCFQ8Z7cMe-pWOqjqnhQRLwHllyMFjHqoAhjlWtzKStafLn1DnF8ijD1D"/>
+</div>
+</div>
+<div class="w-full lg:w-1/2">
+<h2 class="font-headline-md text-headline-md text-primary mb-4">Ultimate Power BI Dashboard Template</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-8">
+                            Transform raw data into actionable insights instantly. This template includes pre-built modules for revenue tracking, user growth, and operational efficiency with a premium, editorial design.
+                        </p>
+<div class="space-y-4 mb-10">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md">15+ Pre-configured visualization pages</span>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md">Optimized DAX measures for high performance</span>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md">Fully responsive mobile layout version included</span>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<button class="bg-primary text-on-primary px-10 py-4 rounded-lg font-button-text text-button-text hover:bg-on-primary-fixed transition-all">Buy Now - $49</button>
+<a class="text-secondary font-button-text flex items-center gap-2 group" href="#">
+                                Learn More
+                                <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform" data-icon="chevron_right">chevron_right</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Latest Products Grid -->
+<section class="py-section-gap max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="flex justify-between items-end mb-12">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary">Latest Releases</h2>
+<p class="text-on-surface-variant mt-2">The newest tools added to our catalog.</p>
+</div>
+<button class="text-primary font-button-text underline decoration-secondary underline-offset-4">Browse Catalog</button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Product Card 1 -->
+<div class="group border border-outline-variant/30 rounded-xl overflow-hidden bg-white natural-shadow">
+<div class="aspect-[4/5] bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A macro shot of a sleek, dark-themed digital checklist on a tablet screen, showing various QA testing steps with green checkmarks. The background is a soft-focus office with blue ambient lighting. The design is precise, professional, and tech-oriented, using a strict black and blue color scheme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0vMMZaNjmXLOTufaHxYcjZcSFqku8ScOnzDRAIsdS0i9L0o8T8pWFDJo7cxL5vzlyaFSSfc2apokhJc1O-GZ5RWZUh_2hmS9KI15iJ6d83b6rgjecPXhfWxQXOc85oBxsxGBx7Y8o-1rsaJdUFuM7N2_YDIs2F8A-3LjwJWZ15njKmos6liyCdbDXv_vdYkPwR61u_qDp_3v0U2zY4Kv05LzhU7Wt8_bq1VADPwqYAI4qzg8HZcyDVS659qbvDIupMBhZUGvxgzSl"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-label-caps text-secondary">QA Resources</span>
+<span class="font-headline-sm text-headline-sm">$24</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-4 group-hover:text-secondary transition-colors">Master QA Checklist</h3>
+<button class="w-full py-3 border border-primary text-primary font-button-text rounded-lg hover:bg-primary hover:text-on-primary transition-all">Add to Cart</button>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="group border border-outline-variant/30 rounded-xl overflow-hidden bg-white natural-shadow">
+<div class="aspect-[4/5] bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Close up of a sophisticated SQL query editor on a high-resolution monitor, featuring colored syntax highlighting and a clean typography layout. The aesthetic is extremely high-tech and minimalist, with a palette of deep slates and electric blues. The mood suggests efficiency, mastery, and professional coding excellence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKsB0DgLDvQKl7XgR4GspExpdoDbsICMnKXyKqKy-ir98kY1CV5zPURvwaNiYOyaJe0JNld9OPXttSF40hJ0GLOWL-tZBqJmH4DpPbxSLYCRbOxkuZw_dbtpA_GQniRfOGYodk7Gz2sO9Ninc4ugwwYnV6pkGs1bFPA1xqcAUZvVEnxzaw9_F4INEwePfeIsM4drtQLwUkgmU9Zrs9evqFovqb_UvvDxk9vwzDOcNaZqh2-yfPR9DzW6LjVZSoO2s8bT8yrb2_Lc3x"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-label-caps text-secondary">SQL</span>
+<span class="font-headline-sm text-headline-sm">$35</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-4 group-hover:text-secondary transition-colors">SQL Performance Kit</h3>
+<button class="w-full py-3 border border-primary text-primary font-button-text rounded-lg hover:bg-primary hover:text-on-primary transition-all">Add to Cart</button>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="group border border-outline-variant/30 rounded-xl overflow-hidden bg-white natural-shadow">
+<div class="aspect-[4/5] bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A collection of beautifully designed prompt engineering cards displayed digitally, featuring minimalist typography and futuristic icons. The lighting is soft and ethereal, using a light mode aesthetic with white and silver tones. The scene represents cutting-edge AI technology and intellectual precision in a modern gallery style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOlIRciIBd0YafRqTUyTPo7PqPm5X8RYdhHZlZRMS2yy2LvaE8uHy31_0aDNduiHHasNPJIA5_xkNucY6C2iKjVFAeqLhA-5txHeUeMtdaQeXIZ7kTYYwHmb8HjBAfXJ4_tNTiH15RS6MY7WyS-fTL6N76GeCKy3ZUE5IUWOYq5IoNCWptVstEd2-Uygiz8B8wt0CA9FmNq8sbc904cTK_F4yKausdoyGOAwWyuiAIkDZ_62PGH8fsfc3kFIDBf-wDQAcH8byQ70Lp"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-label-caps text-secondary">AI Prompt</span>
+<span class="font-headline-sm text-headline-sm">$19</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-4 group-hover:text-secondary transition-colors">LLM Prompt Library</h3>
+<button class="w-full py-3 border border-primary text-primary font-button-text rounded-lg hover:bg-primary hover:text-on-primary transition-all">Add to Cart</button>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="group border border-outline-variant/30 rounded-xl overflow-hidden bg-white natural-shadow">
+<div class="aspect-[4/5] bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A clean, minimalist Notion workspace setup for project management, showing organized databases and sleek icons on a Macbook screen. The setting is a bright, airy architect's studio with natural sunlight and plants. The visual style is premium and organized, emphasizing productivity and clarity through a minimalist white and gray palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBp6tMX-2f72MNDqmj7S04q2JIwSNw4f5gNSI-LFYfyi10c7Q3BCt-KfTT0R2XeKRa-j-UzKb6JRHHlPoWlGEc7aLF-kmlVBBl4IMvKtw1kaCLgDJU3-yg5t0Dp29f3yygO7x6EeEaeDq9Rxu6OqwoCu7ikZE1SB1RgMGsgvNH8WeUoorKVa6hPoOSkeGy2AdOmJohkkFpZVr_uyUrU4CYHuOu_pENFjXLPhLwftmr-j7I9Tpq-i0dQBmXh960peI5yrpvThcB5zp6W"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-label-caps text-secondary">Notion</span>
+<span class="font-headline-sm text-headline-sm">$29</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-4 group-hover:text-secondary transition-colors">OS for Managers</h3>
+<button class="w-full py-3 border border-primary text-primary font-button-text rounded-lg hover:bg-primary hover:text-on-primary transition-all">Add to Cart</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials Section -->
+<section class="py-section-gap bg-surface">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-16">
+<h2 class="font-headline-md text-headline-md text-primary">Trusted by 10,000+ Professionals</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="p-8 bg-surface-container-lowest border border-outline-variant/30 rounded-xl natural-shadow">
+<div class="flex gap-1 text-secondary mb-4">
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant italic mb-6">"The QA Checklist saved our team dozens of hours during our last release cycle. It's comprehensive and professionally structured."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-secondary-fixed"></div>
+<div>
+<p class="font-button-text">Sarah Jenkins</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Lead QA, TechFlow</p>
+</div>
+</div>
+</div>
+<div class="p-8 bg-surface-container-lowest border border-outline-variant/30 rounded-xl natural-shadow">
+<div class="flex gap-1 text-secondary mb-4">
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant italic mb-6">"The Power BI templates are next-level. I've never seen such editorial-quality dashboards for enterprise data before."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-secondary-fixed"></div>
+<div>
+<p class="font-button-text">Marcus Chen</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Data Scientist, Prism AI</p>
+</div>
+</div>
+</div>
+<div class="p-8 bg-surface-container-lowest border border-outline-variant/30 rounded-xl natural-shadow">
+<div class="flex gap-1 text-secondary mb-4">
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant italic mb-6">"Detailed, high-quality resources. This isn't just generic content; it's battle-tested material for real professionals."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-secondary-fixed"></div>
+<div>
+<p class="font-button-text">Elena Rodriguez</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Project Manager, Nexa</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FAQ Preview -->
+<section class="py-section-gap max-w-3xl mx-auto px-margin-mobile md:px-0">
+<h2 class="font-headline-md text-headline-md text-primary text-center mb-12">Frequently Asked Questions</h2>
+<div class="space-y-4">
+<details class="group p-6 border border-outline-variant/30 rounded-xl bg-white transition-all cursor-pointer open:ring-1 open:ring-secondary">
+<summary class="flex justify-between items-center font-button-text list-none">
+                        How do I receive my digital assets?
+                        <span class="material-symbols-outlined transition-transform group-open:rotate-180" data-icon="expand_more">expand_more</span>
+</summary>
+<p class="mt-4 text-on-surface-variant">Immediately after purchase, you'll receive a confirmation email with a secure download link. You can also access all your purchases in your customer dashboard.</p>
+</details>
+<details class="group p-6 border border-outline-variant/30 rounded-xl bg-white transition-all cursor-pointer open:ring-1 open:ring-secondary">
+<summary class="flex justify-between items-center font-button-text list-none">
+                        Do you provide updates for purchased products?
+                        <span class="material-symbols-outlined transition-transform group-open:rotate-180" data-icon="expand_more">expand_more</span>
+</summary>
+<p class="mt-4 text-on-surface-variant">Yes! We provide lifetime updates for all our digital templates. Whenever we refine or add features to a product, you'll be notified to download the latest version for free.</p>
+</details>
+<details class="group p-6 border border-outline-variant/30 rounded-xl bg-white transition-all cursor-pointer open:ring-1 open:ring-secondary">
+<summary class="flex justify-between items-center font-button-text list-none">
+                        Can I use these templates for commercial projects?
+                        <span class="material-symbols-outlined transition-transform group-open:rotate-180" data-icon="expand_more">expand_more</span>
+</summary>
+<p class="mt-4 text-on-surface-variant">Our standard license allows you to use these assets for your own professional work and client projects. Reselling or distributing the raw assets is strictly prohibited.</p>
+</details>
+</div>
+<div class="mt-12 text-center">
+<a class="text-secondary font-button-text hover:underline underline-offset-8" href="#">Visit full FAQ page</a>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-section-gap bg-surface dark:bg-surface-container-highest border-t border-outline-variant/30">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop py-12 max-w-container-max mx-auto">
+<div class="col-span-1 md:col-span-1">
+<span class="font-headline-sm text-headline-sm text-primary dark:text-primary-fixed mb-4 block">Essential Needs Store</span>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Curating the world's most effective digital assets for the modern professional.</p>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary" data-icon="alternate_email">alternate_email</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary" data-icon="share">share</span>
+</div>
+</div>
+<div>
+<h4 class="font-label-caps text-label-caps text-primary mb-6">Quick Links</h4>
+<ul class="space-y-3">
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Products</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Best Sellers</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">New Arrivals</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Pricing</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-caps text-label-caps text-primary mb-6">Company</h4>
+<ul class="space-y-3">
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">About Us</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Contact</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-caps text-label-caps text-primary mb-6">Newsletter</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Get notified about new asset drops.</p>
+<div class="flex gap-2">
+<input class="bg-surface-container-low border border-outline-variant/30 rounded-lg px-4 py-2 w-full focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none transition-all" placeholder="Email address" type="email"/>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg font-button-text">Join</button>
+</div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-8 border-t border-outline-variant/20 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="font-body-md text-body-md text-on-surface-variant">© 2024 Essential Needs Store. All rights reserved.</p>
+<div class="flex gap-8">
+<a class="text-on-surface-variant hover:text-primary text-body-md" href="#">Shipping Info</a>
+<a class="text-on-surface-variant hover:text-primary text-body-md" href="#">Return Policy</a>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interactions and subtle scroll effects
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-lg', 'bg-surface/95');
+            } else {
+                nav.classList.remove('shadow-lg', 'bg-surface/95');
+            }
+        });
+
+        // Initialize Material Symbols Weights
+        document.querySelectorAll('.material-symbols-outlined').forEach(icon => {
+            if (icon.hasAttribute('style')) {
+                // Ensure existing styles are kept
+            }
+        });
+    </script>
+</body></html>

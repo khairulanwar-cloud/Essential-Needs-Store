@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Products Catalog | Essential Needs</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#131b2e",
+                    "primary": "#000000",
+                    "on-secondary-fixed-variant": "#004395",
+                    "primary-fixed": "#dae2fd",
+                    "primary-container": "#131b2e",
+                    "on-secondary-fixed": "#001a42",
+                    "on-tertiary-fixed-variant": "#444749",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed": "#e0e3e5",
+                    "background": "#f8f9ff",
+                    "secondary": "#0058be",
+                    "on-tertiary-fixed": "#191c1e",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed-dim": "#bec6e0",
+                    "secondary-container": "#2170e4",
+                    "secondary-fixed": "#d8e2ff",
+                    "on-error": "#ffffff",
+                    "on-tertiary-container": "#818486",
+                    "surface-dim": "#cbdbf5",
+                    "surface-container-low": "#eff4ff",
+                    "on-background": "#0b1c30",
+                    "inverse-on-surface": "#eaf1ff",
+                    "secondary-fixed-dim": "#adc6ff",
+                    "surface-container-highest": "#d3e4fe",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "surface-container": "#e5eeff",
+                    "on-error-container": "#93000a",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#000000",
+                    "on-secondary-container": "#fefcff",
+                    "inverse-surface": "#213145",
+                    "on-surface": "#0b1c30",
+                    "surface-bright": "#f8f9ff",
+                    "tertiary-container": "#191c1e",
+                    "surface-tint": "#565e74",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed-dim": "#c4c7c9",
+                    "error": "#ba1a1a",
+                    "inverse-primary": "#bec6e0",
+                    "outline-variant": "#c6c6cd",
+                    "surface": "#f8f9ff",
+                    "outline": "#76777d",
+                    "surface-variant": "#d3e4fe",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-container": "#7c839b",
+                    "on-surface-variant": "#45464d",
+                    "surface-container-high": "#dce9ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "section-gap": "80px",
+                    "margin-mobile": "20px",
+                    "margin-desktop": "64px",
+                    "gutter": "24px",
+                    "container-max": "1280px"
+            },
+            "fontFamily": {
+                    "display-lg-mobile": ["Inter"],
+                    "body-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "label-caps": ["JetBrains Mono"],
+                    "button-text": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "display-lg-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-md": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "button-text": ["16px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .natural-depth {
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05), 
+                        0 4px 6px -1px rgba(0,0,0,0.02), 
+                        0 2px 4px -1px rgba(0,0,0,0.01);
+        }
+        .natural-depth-hover:hover {
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.08), 
+                        0 4px 6px -2px rgba(0,0,0,0.04);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant/30 h-20 transition-all duration-300">
+<div class="flex justify-between items-center h-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto gap-gutter">
+<!-- Brand -->
+<div class="flex-shrink-0">
+<span class="font-display-lg text-display-lg-mobile md:text-display-lg tracking-tight text-primary">Essential Needs</span>
+</div>
+<!-- Search Bar (on_left logic from JSON) -->
+<div class="hidden lg:flex flex-grow max-w-xl mx-gutter">
+<div class="relative w-full group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-lg py-3 pl-12 pr-4 focus:ring-2 focus:ring-secondary/20 transition-all font-body-md text-on-surface-variant" placeholder="Search premium essentials..." type="text"/>
+</div>
+</div>
+<!-- Nav Links & Actions -->
+<nav class="flex items-center gap-gutter">
+<div class="hidden md:flex items-center gap-6">
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Home</a>
+<a class="font-body-md text-secondary border-b-2 border-secondary pb-1" href="#">Products</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">About</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">FAQ</a>
+</div>
+<div class="flex items-center gap-4 border-l border-outline-variant/30 pl-gutter">
+<button class="relative hover:bg-surface-container-low p-2 rounded-full transition-all active:scale-90">
+<span class="material-symbols-outlined text-on-surface">shopping_cart</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-secondary rounded-full"></span>
+</button>
+<button class="hover:bg-surface-container-low p-2 rounded-full transition-all active:scale-90">
+<span class="material-symbols-outlined text-on-surface">person</span>
+</button>
+<button class="hidden sm:block px-6 py-2 bg-primary text-on-primary font-button-text text-button-text rounded-lg hover:opacity-90 active:scale-95 transition-all">
+                        Admin Dashboard
+                    </button>
+</div>
+</nav>
+</div>
+</header>
+<main class="pt-32 pb-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="flex flex-col lg:flex-row gap-gutter">
+<!-- Sidebar Filters -->
+<aside class="w-full lg:w-64 flex-shrink-0 space-y-8">
+<div class="lg:sticky lg:top-28">
+<div class="flex items-center justify-between mb-6">
+<h2 class="font-headline-sm text-headline-sm">Filters</h2>
+<button class="text-secondary font-label-caps text-label-caps hover:underline">Clear all</button>
+</div>
+<!-- Categories -->
+<div class="mb-8">
+<h3 class="font-label-caps text-label-caps mb-4 text-on-surface-variant">Categories</h3>
+<div class="space-y-3">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="w-5 h-5 rounded border-outline-variant text-secondary focus:ring-secondary/20" type="checkbox"/>
+<span class="text-body-md group-hover:text-primary transition-colors">All Products</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-5 h-5 rounded border-outline-variant text-secondary focus:ring-secondary/20" type="checkbox"/>
+<span class="text-body-md group-hover:text-primary transition-colors">Digital Atelier</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-5 h-5 rounded border-outline-variant text-secondary focus:ring-secondary/20" type="checkbox"/>
+<span class="text-body-md group-hover:text-primary transition-colors">Hardgoods</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-5 h-5 rounded border-outline-variant text-secondary focus:ring-secondary/20" type="checkbox"/>
+<span class="text-body-md group-hover:text-primary transition-colors">Office Systems</span>
+</label>
+</div>
+</div>
+<!-- Price Range -->
+<div class="mb-8">
+<h3 class="font-label-caps text-label-caps mb-4 text-on-surface-variant">Pricing</h3>
+<div class="flex flex-col gap-2">
+<button class="w-full text-left px-4 py-2 rounded-lg bg-secondary-container text-on-secondary-container font-label-caps text-label-caps">All Tiers</button>
+<button class="w-full text-left px-4 py-2 rounded-lg hover:bg-surface-container-high transition-all font-label-caps text-label-caps">Free</button>
+<button class="w-full text-left px-4 py-2 rounded-lg hover:bg-surface-container-high transition-all font-label-caps text-label-caps">Paid</button>
+</div>
+<div class="mt-4 px-2">
+<input class="w-full h-1.5 bg-surface-container-highest rounded-lg appearance-none cursor-pointer accent-secondary" type="range"/>
+<div class="flex justify-between mt-2 font-label-caps text-label-caps text-on-surface-variant">
+<span>$0</span>
+<span>$5,000+</span>
+</div>
+</div>
+</div>
+<!-- Sort -->
+<div class="mb-8">
+<h3 class="font-label-caps text-label-caps mb-4 text-on-surface-variant">Sort By</h3>
+<select class="w-full bg-surface border border-outline-variant/30 rounded-lg py-2 px-3 font-body-md text-on-surface focus:ring-2 focus:ring-secondary/20 transition-all outline-none">
+<option>Newest Arrivals</option>
+<option>Most Popular</option>
+<option>Price: Low to High</option>
+<option>Price: High to Low</option>
+</select>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<section class="flex-grow">
+<!-- Mobile Search & Meta -->
+<div class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+<div>
+<h1 class="font-headline-md text-headline-md">Curated Essentials</h1>
+<p class="text-on-surface-variant font-body-md">Discover 128 products designed for precision.</p>
+</div>
+<div class="lg:hidden w-full relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface border border-outline-variant/30 rounded-lg py-2 pl-10 pr-4" placeholder="Search..." type="text"/>
+</div>
+</div>
+<!-- Product Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-gutter">
+<!-- Card 1 -->
+<div class="group bg-surface-container-lowest border border-outline-variant/30 rounded-lg overflow-hidden natural-depth-hover transition-all duration-300">
+<div class="relative aspect-square overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A professional studio photograph of a minimalist titanium mechanical pencil on a clean, light grey surface. The lighting is crisp and editorial, highlighting the metallic texture and precise engineering. The background is a soft, out-of-focus white studio setting, creating a high-end luxury tech catalog aesthetic with neutral tones and sharp details." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCS1ExpceVSjwSLGfkaoXagJNPpbNLoqhhF6odzwHCFFa4ewYbgAvMrm4nHwX9Vn3K_mcNIEIhz9ZgqZekDrgO7icaOhl2ESWqFdyfsEiYdkqmtjJ2MaYQ_RBhwI-NOt6Nah5TPCx6G04MCk6LhQo16lq3XHB9L_hl6FZzA8RUs0eUn-kQvYFoxCy58hPJnpM4Thd35KP8L-g-TOY--iXOSKbIJHUqsOd7CYRgHWnZOxpNdZASa7fTtyPsHiTpVHUns6Vnw745Ob4Mq"/>
+<div class="absolute top-4 left-4">
+<span class="bg-primary text-on-primary font-label-caps text-[10px] px-3 py-1 rounded-full uppercase tracking-widest">New Arrival</span>
+</div>
+<button class="absolute top-4 right-4 bg-surface/80 backdrop-blur-md p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity active:scale-90">
+<span class="material-symbols-outlined text-on-surface">favorite</span>
+</button>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Hardgoods</span>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-secondary text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-label-caps">4.9</span>
+</div>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-1 group-hover:text-secondary transition-colors">Titanium Precision Tool</h3>
+<p class="text-secondary font-headline-sm mb-4">$185.00</p>
+<div class="grid grid-cols-2 gap-3 mt-6">
+<button class="w-full py-3 border border-primary text-primary font-button-text text-button-text rounded-lg hover:bg-surface-container-high transition-all active:scale-95">View Detail</button>
+<button class="w-full py-3 bg-primary text-on-primary font-button-text text-button-text rounded-lg hover:opacity-90 transition-all active:scale-95 shadow-sm">Buy Now</button>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group bg-surface-container-lowest border border-outline-variant/30 rounded-lg overflow-hidden natural-depth-hover transition-all duration-300">
+<div class="relative aspect-square overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A clean, isometric view of a high-end ergonomic mechanical keyboard with matte black keys and a solid aluminum chassis. The environment is a professional, modern desk setup with soft ambient blue lighting that complements the dark aesthetic. The shot is composed with generous negative space, typical of premium tech product photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0BjqgEpriPaM9QlZi41RUCazDmxiV9M9jtgXXVwkA35yt7gF2b7Lw_vX_MwMghr660_i23PVJaYcVlPIXq43awod-bnnigrU0DFL69DWlnfdQ4BDfYlHCKRBPg-BHELF3IQDAs7KOq9dXq0XJOdURdqyxMi9MaKJDrL_xlSk4Vb3jdq-IgET_fxqorTmYqZGrC6BSSP_MfHM1Zeftp_qwfLzFE9_acZWDaa-4gWc9q86iJNOKPI92iujBQWsyewxEGImc5bESvzuQ"/>
+<div class="absolute top-4 left-4">
+<span class="bg-secondary text-on-secondary font-label-caps text-[10px] px-3 py-1 rounded-full uppercase tracking-widest">Best Seller</span>
+</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Office Systems</span>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-secondary text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-label-caps">5.0</span>
+</div>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-1 group-hover:text-secondary transition-colors">Core Series Keyboard</h3>
+<p class="text-secondary font-headline-sm mb-4">$349.00</p>
+<div class="grid grid-cols-2 gap-3 mt-6">
+<button class="w-full py-3 border border-primary text-primary font-button-text text-button-text rounded-lg hover:bg-surface-container-high transition-all active:scale-95">View Detail</button>
+<button class="w-full py-3 bg-primary text-on-primary font-button-text text-button-text rounded-lg hover:opacity-90 transition-all active:scale-95 shadow-sm">Buy Now</button>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group bg-surface-container-lowest border border-outline-variant/30 rounded-lg overflow-hidden natural-depth-hover transition-all duration-300">
+<div class="relative aspect-square overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A macro shot of a sleek, glass-and-aluminum wireless charging hub on a dark slate desk. The reflection on the glass surface shows a subtle blue digital interface. The lighting is low-key with sharp highlights on the edges of the device, conveying a sophisticated, high-tech reliability. The composition is balanced and minimalist." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFOXZPcgBj6vup_SalJoUmRXMaGVTwhM9aWkHzwrBfWvJASS4bXE_41WEOdrR-uHpUJlWLg4l1mvRbRD_aOgzKkoXFOXdyGkTWCc3t5Rqf35C8Dpn0HSTjWI2JXRijYuuxKizsU9q5QNGLD45yGeCc8o8xM0Y-rv4C6Ztxfuta6qUkdt_SQyTuIYjYw_hLpQuc3IarySgVnNlLIfcp0MHxSfPnhv-DET40z-h9_K5sC2tXgq39iQEnq8ZuVoC8j21Sg5prdfBdl8Ja"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Digital Atelier</span>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-secondary text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-label-caps">4.8</span>
+</div>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-1 group-hover:text-secondary transition-colors">Omni Charge Hub</h3>
+<p class="text-secondary font-headline-sm mb-4">$120.00</p>
+<div class="grid grid-cols-2 gap-3 mt-6">
+<button class="w-full py-3 border border-primary text-primary font-button-text text-button-text rounded-lg hover:bg-surface-container-high transition-all active:scale-95">View Detail</button>
+<button class="w-full py-3 bg-primary text-on-primary font-button-text text-button-text rounded-lg hover:opacity-90 transition-all active:scale-95 shadow-sm">Buy Now</button>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="group bg-surface-container-lowest border border-outline-variant/30 rounded-lg overflow-hidden natural-depth-hover transition-all duration-300">
+<div class="relative aspect-square overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A minimalist white ceramic water carafe with a polished cork stopper, set against a bright, airy kitchen background. The scene is flooded with soft natural daylight, emphasizing purity and clean lines. The aesthetic is warm minimalism with a focus on natural materials and high-end functional design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcQEMTlKS0k6z_W-YnTWi8dpJjEM7Pi8GsTYsb7kEx7Mq7XQEXD6RKA6G7-SxjppUlIzdlL_ADT0lVWtvtYQwF-VrqKd3l6VFzVYwElCk75mrlbRUsmEw3y69QGtJ7F78BqSGILYtAe1DZTIkg4HauDrAe1cqLElwSgrNLDkrRYBmitYqO9xoY0AHvf0NHvAIoJWEOKBQtTocoENTzA9GDvZjq_obec6JWIBHDCA5jsD9TKzcL6J95VX2shDvbTT2lgb6ThmQzW2q3"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Hardgoods</span>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-secondary text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-label-caps">4.7</span>
+</div>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-1 group-hover:text-secondary transition-colors">Pure Ceramic Carafe</h3>
+<p class="text-secondary font-headline-sm mb-4">$85.00</p>
+<div class="grid grid-cols-2 gap-3 mt-6">
+<button class="w-full py-3 border border-primary text-primary font-button-text text-button-text rounded-lg hover:bg-surface-container-high transition-all active:scale-95">View Detail</button>
+<button class="w-full py-3 bg-primary text-on-primary font-button-text text-button-text rounded-lg hover:opacity-90 transition-all active:scale-95 shadow-sm">Buy Now</button>
+</div>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="group bg-surface-container-lowest border border-outline-variant/30 rounded-lg overflow-hidden natural-depth-hover transition-all duration-300">
+<div class="relative aspect-square overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A professional high-angle shot of a modular desk organizer set in matte grey polymer. The parts are neatly arranged on a light oak wood surface, showcasing the versatility and precision fit of the components. The light is diffused and clean, creating a sense of professional reliability and organization." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDA1sANiovGKsiQqQbRV2Bhmj4jjHUarpW2IOKXA789c1H_bBSgkEBp5pjhxZkHTw07uhcrhZc61_-8uySfyOGNVkAEMKwVt-7pap04C8sw6sG3eFdb4jQSrIp504LSyA27-bE-l03PtnNseEOTbCQ2Gwuy-ByonshwcdTMMATXSCrpx2TNPZ1gX4fl2ztiJXZdaA5SzNsE3INpCvI0CVyB296Vf329G9ezof-9qKcoAwlrylBxAdEOJdh8tvy-3y5uYwXlcud0zQaW"/>
+<div class="absolute top-4 left-4">
+<span class="bg-primary text-on-primary font-label-caps text-[10px] px-3 py-1 rounded-full uppercase tracking-widest">New</span>
+</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Office Systems</span>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-secondary text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-label-caps">4.9</span>
+</div>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-1 group-hover:text-secondary transition-colors">Modular Desk Grid</h3>
+<p class="text-secondary font-headline-sm mb-4">$150.00</p>
+<div class="grid grid-cols-2 gap-3 mt-6">
+<button class="w-full py-3 border border-primary text-primary font-button-text text-button-text rounded-lg hover:bg-surface-container-high transition-all active:scale-95">View Detail</button>
+<button class="w-full py-3 bg-primary text-on-primary font-button-text text-button-text rounded-lg hover:opacity-90 transition-all active:scale-95 shadow-sm">Buy Now</button>
+</div>
+</div>
+</div>
+<!-- Card 6 -->
+<div class="group bg-surface-container-lowest border border-outline-variant/30 rounded-lg overflow-hidden natural-depth-hover transition-all duration-300">
+<div class="relative aspect-square overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A modern, minimalist digital alarm clock with a seamless OLED display showing sharp typography. The device is placed on a nightstand made of polished concrete. The atmosphere is calm and dark-mode oriented, with a single warm light source hitting the side of the clock. High-end tech aesthetic with rich blacks and crisp white text." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmdYONnLjyIhFo3dYDM-VD7UU20Bs6iHjq7xuOaCb1GgZ63JiW4evfwfUvI4eGbYVMvir6D8WfERROldwwNQVaVab-ZIzgzVOAsBZ6ud977XrerNoKiCVkGXkYfkJWJZ3StICAba1M_Czugmsbt3YKxzguDZGTScXZobayZ8yjQsVFhvio2ZkB_O9HHFFpXTEI9Y7-DrFsqT8Rk3-Tvc0B96GgH-y0H_LlRS8v-3Dt4reEaRRh5mz3dNghQ77LE1RmwZzWfFrZiN6t"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Digital Atelier</span>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-secondary text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-label-caps">4.6</span>
+</div>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-1 group-hover:text-secondary transition-colors">Lumina Smart Clock</h3>
+<p class="text-secondary font-headline-sm mb-4">$210.00</p>
+<div class="grid grid-cols-2 gap-3 mt-6">
+<button class="w-full py-3 border border-primary text-primary font-button-text text-button-text rounded-lg hover:bg-surface-container-high transition-all active:scale-95">View Detail</button>
+<button class="w-full py-3 bg-primary text-on-primary font-button-text text-button-text rounded-lg hover:opacity-90 transition-all active:scale-95 shadow-sm">Buy Now</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="mt-section-gap flex justify-center items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full border border-outline-variant/30 hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-primary text-on-primary font-label-caps">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-all font-label-caps">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-all font-label-caps">3</button>
+<span class="text-on-surface-variant px-2">...</span>
+<button class="w-10 h-10 flex items-center justify-center rounded-full border border-outline-variant/30 hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-section-gap bg-surface border-t border-outline-variant/30">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop py-12 max-w-container-max mx-auto">
+<div class="col-span-1 md:col-span-1">
+<span class="font-headline-sm text-headline-sm text-primary mb-6 block">Essential Needs Store</span>
+<p class="text-on-surface-variant font-body-md mb-6 pr-4">Crafting the tools of tomorrow with the precision of yesterday. Modern minimalism for the discerning professional.</p>
+<div class="flex gap-4">
+<a class="text-on-surface-variant hover:text-primary transition-all" href="#"><span class="material-symbols-outlined">public</span></a>
+<a class="text-on-surface-variant hover:text-primary transition-all" href="#"><span class="material-symbols-outlined">alternate_email</span></a>
+</div>
+</div>
+<div>
+<h4 class="font-label-caps text-label-caps text-primary mb-6">Shop</h4>
+<ul class="space-y-3">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">All Products</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">New Arrivals</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Digital Atelier</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Hardgoods</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-caps text-label-caps text-primary mb-6">Support</h4>
+<ul class="space-y-3">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Shipping Info</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Return Policy</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-caps text-label-caps text-primary mb-6">Newsletter</h4>
+<p class="text-on-surface-variant font-body-md mb-4">Join our list for exclusive product drops.</p>
+<form class="flex gap-2">
+<input class="bg-surface-container-low border-none rounded-lg px-4 py-2 flex-grow focus:ring-2 focus:ring-secondary/20" placeholder="Email address" type="email"/>
+<button class="bg-primary text-on-primary p-2 rounded-lg hover:opacity-90 transition-all"><span class="material-symbols-outlined">arrow_forward</span></button>
+</form>
+</div>
+</div>
+<div class="border-t border-outline-variant/10 py-8 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<p class="text-on-surface-variant text-label-caps text-center">© 2024 Essential Needs Store. All rights reserved.</p>
+</div>
+</footer>
+<script>
+        // Micro-interaction for real-time search simulation
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('input', (e) => {
+            const cards = document.querySelectorAll('.group');
+            const term = e.target.value.toLowerCase();
+            
+            cards.forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                if (title.includes(term)) {
+                    card.style.display = 'block';
+                    card.style.opacity = '1';
+                } else {
+                    card.style.opacity = '0';
+                    setTimeout(() => {
+                        if (card.style.opacity === '0') card.style.display = 'none';
+                    }, 300);
+                }
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('h-16', 'shadow-sm');
+                header.classList.remove('h-20');
+            } else {
+                header.classList.remove('h-16', 'shadow-sm');
+                header.classList.add('h-20');
+            }
+        });
+    </script>
+</body></html>

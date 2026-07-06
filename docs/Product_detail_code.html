@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Advanced Power BI Dashboard Template | Essential Needs Store</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#131b2e",
+                    "primary": "#000000",
+                    "on-secondary-fixed-variant": "#004395",
+                    "primary-fixed": "#dae2fd",
+                    "primary-container": "#131b2e",
+                    "on-secondary-fixed": "#001a42",
+                    "on-tertiary-fixed-variant": "#444749",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed": "#e0e3e5",
+                    "background": "#f8f9ff",
+                    "secondary": "#0058be",
+                    "on-tertiary-fixed": "#191c1e",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed-dim": "#bec6e0",
+                    "secondary-container": "#2170e4",
+                    "secondary-fixed": "#d8e2ff",
+                    "on-error": "#ffffff",
+                    "on-tertiary-container": "#818486",
+                    "surface-dim": "#cbdbf5",
+                    "surface-container-low": "#eff4ff",
+                    "on-background": "#0b1c30",
+                    "inverse-on-surface": "#eaf1ff",
+                    "secondary-fixed-dim": "#adc6ff",
+                    "surface-container-highest": "#d3e4fe",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "surface-container": "#e5eeff",
+                    "on-error-container": "#93000a",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#000000",
+                    "on-secondary-container": "#fefcff",
+                    "inverse-surface": "#213145",
+                    "on-surface": "#0b1c30",
+                    "surface-bright": "#f8f9ff",
+                    "tertiary-container": "#191c1e",
+                    "surface-tint": "#565e74",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed-dim": "#c4c7c9",
+                    "error": "#ba1a1a",
+                    "inverse-primary": "#bec6e0",
+                    "outline-variant": "#c6c6cd",
+                    "surface": "#f8f9ff",
+                    "outline": "#76777d",
+                    "surface-variant": "#d3e4fe",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-container": "#7c839b",
+                    "on-surface-variant": "#45464d",
+                    "surface-container-high": "#dce9ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "section-gap": "80px",
+                    "margin-mobile": "20px",
+                    "margin-desktop": "64px",
+                    "gutter": "24px",
+                    "container-max": "1280px"
+            },
+            "fontFamily": {
+                    "display-lg-mobile": ["Inter"],
+                    "body-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "label-caps": ["JetBrains Mono"],
+                    "button-text": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "display-lg-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-md": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "button-text": ["16px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .natural-depth {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+        }
+        .natural-depth:hover {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant/30 transition-all duration-300">
+<div class="flex justify-between items-center h-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="flex items-center gap-8">
+<span class="font-display-lg text-display-lg-mobile md:text-display-lg tracking-tight text-primary">Essential Needs Store</span>
+<div class="hidden md:flex items-center gap-6">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">Home</a>
+<a class="text-secondary border-b-2 border-secondary pb-1 font-body-md text-body-md" href="#">Products</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">About</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">FAQ</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">Contact</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="hidden lg:block px-4 py-2 bg-primary text-on-primary rounded-lg font-button-text text-button-text active:scale-95 transition-transform">Admin Dashboard</button>
+<div class="flex items-center gap-2">
+<button class="p-2 hover:bg-surface-container-low rounded-full transition-all text-on-surface-variant active:scale-90">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+</button>
+<button class="p-2 hover:bg-surface-container-low rounded-full transition-all text-on-surface-variant active:scale-90">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</button>
+</div>
+</div>
+</div>
+</nav>
+<main class="pt-32 pb-section-gap max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<!-- Product Header Section -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Left Column: Media Gallery -->
+<div class="lg:col-span-7 space-y-gutter">
+<div class="bg-surface-container rounded-xl overflow-hidden aspect-[4/3] border border-outline-variant/30 group">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A professional and sleek preview of a Power BI dashboard template. The UI features a dark mode aesthetic with vibrant data visualizations in neon blue and violet. High-tech charts, KPIs, and interactive maps are displayed on a clean 12-column grid. The scene is illuminated by a soft digital glow, emphasizing precision and modern data analytics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLwLo5QKp9WXIpGElsVujqZn0EOZYphBfKGKF_P3F5DA9InVlB-n92IKjAoQG2ZWt5oD-__rd2hHx6ClhHBlLZAnnFslR6s9_dpa4WDEvP77N0nqe7GDV9pPcjscOAvDlBsTdIMeHigCAXbomNMYkericOapYRnY7Oj0TtZjdoFhLfSUeJ3OZsYnxX5bfaA7oxItj8xzW_Dv48mZkyMDjoXNN2sXYb3cgaqveM2K3xoJ0Ma3EMMuryl5lJwlsPB3cD3pfvONWSXjVK"/>
+</div>
+<div class="grid grid-cols-3 gap-unit md:gap-gutter">
+<button class="bg-surface-container rounded-lg overflow-hidden aspect-square border-2 border-primary">
+<img class="w-full h-full object-cover" data-alt="Close-up detail of a professional Power BI financial dashboard displaying high-fidelity bar charts and growth trends. The aesthetic is modern and minimalist with a Slate-900 background and crisp white typography. The image conveys financial accuracy and high-tech efficiency through clean lines and sharp data points." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWiOEDtwT69Q3aXJ6XcSUPVKr57TPMltUgJ0XRBbsZy106FfwGIuriUFbAiaPaAD5JJ6YJToGu0WhvM0ly-PVq9lH_bJ5MYZ_Z534L_bBjXCz0GhtwwD3_g80HSGooLb4Vmnc1eCLM8tAbP6fpUO2Qu2rzvn9TRxq0nSBNLvvmcznxtigSe1ugHwNJtwlWzbSGn5wZdny3pRJLpJoxkiKppxY8VxdcucX4d8Y9kZPXk6gQodUHQekZpmJy2SF_HoeXbFDgnpmECbj8"/>
+</button>
+<button class="bg-surface-container rounded-lg overflow-hidden aspect-square border border-outline-variant/30 opacity-70 hover:opacity-100 transition-opacity">
+<img class="w-full h-full object-cover" data-alt="A clean UI interface showing the mobile version of an advanced analytics dashboard. The design uses the 8px grid system with large breathable margins and elegant cards. The color palette consists of deep blacks and soft blue accents, perfect for professional executive summaries. Lighting is even and soft, resembling a high-end tech catalog." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1kH-rpHYiognn2EyZ5rqOW2jpCan-zMYN_Sa6Y7G4ZtRGuER-NajZDJZh0ED-fD9SHI1d2OfDPQMKtiSHcKcAH3WF0XPjiaBClDl6mm4IgdFWKhlyA_rEoNgarcGOZVYNWPFASxNgYeQT6zIcrnJCm9H7mSkdrbSVxz1QWB97b3d9V5PLIvTgu-b_ZugcBcp8BVeL-MmcRjU8nlOdWUgNcgOPNrDn7GIhvui2LAZdcz4BgjIIiyTGQksNORT-F57qPKVXOV1j_vsL"/>
+</button>
+<button class="bg-surface-container rounded-lg overflow-hidden aspect-square border border-outline-variant/30 opacity-70 hover:opacity-100 transition-opacity">
+<img class="w-full h-full object-cover" data-alt="Macro view of interactive toggle buttons and sleek input fields from a modern software design system. The components have an 8px corner radius and a subtle 1px border in Light Slate. The focus is on tactile micro-interactions and professional reliability in a premium digital atelier environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFVq2QcwcEeeWteq5r4Y1SkqO9Zi5KZaa5KxR6bBffRbZx7U3dPk4oD-FRwz6OUQlZaEYSE6o7uEN-SuLlvVxSvfSL-Iff_53v6cFeecQsCemRb6bjm7-WlYI2bQ5aalD401HwYnTIEy7QufaW3HrsA3SHq43vnMNpZel5WS6Wa8MOyI9owKqgM63ikJ3RqNb7UY-a4e1k8Ba3IRmgfS5ww5J8lnIyszDQPCV6XQlg9d3u5TjqYTmEDe_wejXQOzYOtHLL8k0z6p37"/>
+</button>
+</div>
+</div>
+<!-- Right Column: Info & Purchase -->
+<div class="lg:col-span-5 space-y-6">
+<div class="space-y-2">
+<span class="font-label-caps text-label-caps bg-surface-container-high px-3 py-1 rounded-full text-on-surface-variant">ANALYTICS &amp; BI</span>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg-mobile text-primary leading-tight">Advanced Power BI Dashboard Template</h1>
+<div class="flex items-center gap-2 py-2">
+<span class="font-headline-md text-headline-md text-primary">$129.00</span>
+<span class="font-body-md text-body-md text-on-surface-variant line-through">$199.00</span>
+</div>
+</div>
+<div class="p-6 border border-outline-variant/30 rounded-xl bg-surface-container-lowest natural-depth">
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Transform your raw data into professional, executive-ready insights with our premium template designed for scale and precision.</p>
+<button class="w-full py-4 bg-secondary text-on-secondary rounded-lg font-button-text text-button-text flex items-center justify-center gap-2 hover:bg-secondary-container transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+                        Buy Now
+                    </button>
+<button class="w-full mt-3 py-4 border-2 border-primary text-primary rounded-lg font-button-text text-button-text hover:bg-primary/5 transition-all active:scale-95">
+                        Add to Cart
+                    </button>
+</div>
+<div class="space-y-4">
+<h3 class="font-label-caps text-label-caps text-on-surface">What's Included</h3>
+<ul class="space-y-3">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle">check_circle</span>
+<span class="font-body-md text-body-md">5 Professional Executive Layouts</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle">check_circle</span>
+<span class="font-body-md text-body-md">Custom DAX Measure Library</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle">check_circle</span>
+<span class="font-body-md text-body-md">Mobile-Responsive Design Pack</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle">check_circle</span>
+<span class="font-body-md text-body-md">Documentation &amp; Setup Guide</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Content Tabs/Detailed Sections -->
+<div class="mt-section-gap grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<div class="lg:col-span-8 space-y-12">
+<!-- Description Section -->
+<section class="prose max-w-none prose-slate">
+<h2 class="font-headline-md text-headline-md text-primary mb-6">Master Your Data Story</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                        The Advanced Power BI Dashboard Template is more than just a visual layer; it's a comprehensive framework designed for enterprise-level data architecture. Built with professional reliability and high-tech precision in mind, this template leverages the "Digital Atelier" philosophy where your data becomes the hero.
+                    </p>
+<div class="my-8 p-8 bg-surface-container-low rounded-xl border-l-4 border-secondary">
+<p class="italic font-body-md text-body-md text-on-surface">"The most intuitive template I've ever used. It cut our reporting development time by 70%." — Digital Ops Lead</p>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        Every element is aligned to a strict 8px grid, ensuring visual harmony across all charts. Whether you are presenting to stakeholders or monitoring daily operations, the soft ambient shadows and tonal layering provide the necessary depth to distinguish between critical KPIs and secondary trends.
+                    </p>
+</section>
+<!-- Video Preview -->
+<section>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-6">Interactive Demo</h3>
+<div class="aspect-video bg-black rounded-xl overflow-hidden relative natural-depth group cursor-pointer">
+<img class="w-full h-full object-cover opacity-60" data-alt="A cinematic cinematic wide-shot of a high-resolution 4K monitor displaying an animated Power BI dashboard in a dark, minimalist office environment. The lighting is low and moody with subtle blue rim lighting on the hardware. The screen shows moving data charts and interactive maps, suggesting a professional walkthrough video. Minimalist tech aesthetic with high quality production value." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJxWJpaeCqS836T6d30mIKd0lJqzuv_d3MPbQYSLsDef5h3GLfASNF148V7jwHwk9td3Z450RVdxjHv_FJq0KzZEInB8_C1uIHiqkFMSaVcJmkSIjC_5jDMY0O95LBeMoCDqaZSvWPXUbfgzym_zA2syksCRhAQHBtgnIus43C4lCTcx6rVvKBAKNs73uj8OmDZkKx37KTYqKZv8RpmI61U_qZweax29x-DdK1H2j-SIeWQK93T3Ivp9wxpQc6BXs4YJJbwMYrrI9a"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-20 h-20 bg-secondary rounded-full flex items-center justify-center shadow-2xl scale-100 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-on-secondary text-4xl" data-icon="play_arrow">play_arrow</span>
+</div>
+</div>
+</div>
+</section>
+<!-- FAQ Section -->
+<section class="space-y-6">
+<h3 class="font-headline-sm text-headline-sm text-primary">Frequently Asked Questions</h3>
+<div class="space-y-4">
+<div class="border border-outline-variant/30 rounded-lg p-6 bg-surface-container-lowest">
+<h4 class="font-body-lg font-bold text-primary mb-2">Do I need Power BI Pro to use this?</h4>
+<p class="font-body-md text-on-surface-variant">While the template works with Power BI Desktop (Free), sharing it with your organization requires a Power BI Pro or Premium license.</p>
+</div>
+<div class="border border-outline-variant/30 rounded-lg p-6 bg-surface-container-lowest">
+<h4 class="font-body-lg font-bold text-primary mb-2">Can I customize the branding?</h4>
+<p class="font-body-md text-on-surface-variant">Yes, our template uses JSON themes. You can easily swap primary and secondary colors to match your brand's digital identity in one click.</p>
+</div>
+</div>
+</section>
+</div>
+<!-- Sidebar: Specifications -->
+<aside class="lg:col-span-4">
+<div class="sticky top-28 p-8 border border-outline-variant/30 rounded-xl bg-surface-container-lowest">
+<h3 class="font-headline-sm text-headline-sm text-primary mb-6">Specifications</h3>
+<div class="space-y-4">
+<div class="flex justify-between items-center py-3 border-b border-outline-variant/20">
+<span class="font-label-caps text-label-caps text-on-surface-variant">File Format</span>
+<span class="font-body-md font-semibold text-primary">.PBIT (Template)</span>
+</div>
+<div class="flex justify-between items-center py-3 border-b border-outline-variant/20">
+<span class="font-label-caps text-label-caps text-on-surface-variant">File Size</span>
+<span class="font-body-md font-semibold text-primary">24.5 MB</span>
+</div>
+<div class="flex justify-between items-center py-3 border-b border-outline-variant/20">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Last Updated</span>
+<span class="font-body-md font-semibold text-primary">Oct 2024</span>
+</div>
+<div class="flex justify-between items-center py-3 border-b border-outline-variant/20">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Version</span>
+<span class="font-body-md font-semibold text-primary">v2.4.0</span>
+</div>
+<div class="flex justify-between items-center py-3">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Compatibility</span>
+<span class="font-body-md font-semibold text-primary">Windows/Web</span>
+</div>
+</div>
+</div>
+</aside>
+</div>
+<!-- Related Products Section -->
+<div class="mt-section-gap">
+<div class="flex justify-between items-end mb-8">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary">Related Products</h2>
+<p class="font-body-md text-on-surface-variant">Explore more professional analytics tools.</p>
+</div>
+<a class="text-secondary font-button-text hover:underline" href="#">View All Tools</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Related Card 1 -->
+<div class="group border border-outline-variant/30 rounded-xl bg-surface overflow-hidden natural-depth">
+<div class="aspect-square bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A minimalist UI kit for a SaaS dashboard. The design features clean slate borders, large white spaces, and subtle blue highlights. High-end professional aesthetic with focus on usability and clarity. Soft studio lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvGMzK_eDFRtCw4OJVBa8HbAQJLhJuBXQNF0w-eut4tb0saXUZjNXZaJZxVlWVswxGZMLjZ4QUVLHWBsmlGOTWcIYcxJ00H-r2HR-37kV8H0eDzQ5FmJvZJoY_3dedXly6e3-RjdcRh_pMmdQzlRdznP35lX_bQrwF3c3A1dH-QEP78DRiOOTXsptUXEiGbDZsxBxzYyb-r0gnN99ZnHSgt42DG3muCs7RdIrAdCiCAKAODAPGIz8UeCAUCbmzS5eS3rekBHzc0Ui9"/>
+</div>
+<div class="p-5 space-y-2">
+<span class="font-label-caps text-[10px] text-secondary">UX DESIGN</span>
+<h4 class="font-body-lg font-bold text-primary">SaaS Dashboard UI Kit</h4>
+<p class="text-primary font-bold">$79.00</p>
+</div>
+</div>
+<!-- Related Card 2 -->
+<div class="group border border-outline-variant/30 rounded-xl bg-surface overflow-hidden natural-depth">
+<div class="aspect-square bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Detailed spreadsheet visualization with advanced charting for Excel. The look is corporate and premium, using a restricted palette of deep navy and white. The lighting is bright and editorial." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDv3Db-Lvuf6JY4ck38doNd_sjGYod7RGWUd7y9C5ACj5MW4sAhMODx_oGReF4Q5cUM3hykd-X3jiiCgfI5rH5VjFxNEewvQ4dM75hk5pCK-kW_3rO_1IynlwE1RQ4EVm9i1r3oKF6Sf9ph1FvprWMlXYy_a5B8OnU2fyqfw5nZlt8u5g_QR8R7XFTTAfQopp56SBevhs5sxtU10hxaTBYORrTjatk3hjcTzDeYi9FommAHBwN6wsRgKmTmFse2T1HHremRJDyfVDBQ"/>
+</div>
+<div class="p-5 space-y-2">
+<span class="font-label-caps text-[10px] text-secondary">SPREADSHEETS</span>
+<h4 class="font-body-lg font-bold text-primary">Financial Model Excel</h4>
+<p class="text-primary font-bold">$99.00</p>
+</div>
+</div>
+<!-- Related Card 3 -->
+<div class="group border border-outline-variant/30 rounded-xl bg-surface overflow-hidden natural-depth">
+<div class="aspect-square bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Modern dark-themed presentation slides for data scientists. Each slide features high-tech abstract 3D elements and precise data visualization. Professional atelier feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCF1a7HEGMNDyTsX6LlOH63U2fat7yTbnXdvKL6hb7hzf5reJxUukAIrLhcktIiJwc19FgXxZ0qkKClcrK4lpKuOqEMEDiPW7yPRTheGaWntkBTF0gN6_pO4Zntk6I0koUuJh08YdrmHU-QuI5yfNKnm0C-F3Kg_rnY6yMv7RGuWVk4jr1ftJ-IZ0TvAwKMBL2ZxRNQDIY1wXRi5C6wRB-cg3x8HSchkpM3DPWMekGQPw6Y0iQd-60vjVcCYtzbWAuVTW8YtTipimVH"/>
+</div>
+<div class="p-5 space-y-2">
+<span class="font-label-caps text-[10px] text-secondary">PRESENTATION</span>
+<h4 class="font-body-lg font-bold text-primary">Data Pitch Deck</h4>
+<p class="text-primary font-bold">$49.00</p>
+</div>
+</div>
+<!-- Related Card 4 -->
+<div class="group border border-outline-variant/30 rounded-xl bg-surface overflow-hidden natural-depth">
+<div class="aspect-square bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Clean icon set for business analytics. Icons are sharp, minimalist, and designed with a 1px stroke. The style is modern and professional in Slate-700." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfO7-s1PCJfsbOzvEqo-X3k9Z58tGMmcUECdG5w3IZX6OG41fr4jcTyocstJb0ePdn1oGCENvg3ejnJ3LCztZkl6LK2RTIJrqYBBrbE7leacBwfaNCIy5aEaIbI8aj8JwFlAG60FMAO8WFXe78k1lN3qfbT_1GUOJI_3rqGk1dGCtnuDf5phiMlbrsZQ4e9sUYDC8ecSvp7BnTFuwUo9ke-0Rz-2K6M-4Tmz4o2FzkYG7kpCbK4VOMaFEMmuCs9veEgI_t8uIa6neZ"/>
+</div>
+<div class="p-5 space-y-2">
+<span class="font-label-caps text-[10px] text-secondary">GRAPHICS</span>
+<h4 class="font-body-lg font-bold text-primary">Analytics Icon Pack</h4>
+<p class="text-primary font-bold">$29.00</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface dark:bg-surface-container-highest border-t border-outline-variant/30 w-full mt-section-gap">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop py-12 max-w-container-max mx-auto">
+<div class="col-span-1 md:col-span-1 space-y-4">
+<span class="font-headline-sm text-headline-sm text-primary">Essential Needs Store</span>
+<p class="text-on-surface-variant font-body-md text-body-md">Premium digital assets for modern enterprises. Precision and clarity in every file.</p>
+</div>
+<div class="space-y-4">
+<h5 class="font-label-caps text-label-caps text-primary">Product</h5>
+<ul class="space-y-2">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">Features</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">Templates</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">Custom Solutions</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h5 class="font-label-caps text-label-caps text-primary">Legal</h5>
+<ul class="space-y-2">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">Privacy Policy</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">Terms of Service</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">Return Policy</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h5 class="font-label-caps text-label-caps text-primary">Support</h5>
+<ul class="space-y-2">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">Shipping Info</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">Contact Us</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">FAQ</a></li>
+</ul>
+</div>
+</div>
+<div class="px-margin-mobile md:px-margin-desktop py-6 border-t border-outline-variant/10 max-w-container-max mx-auto">
+<p class="text-on-surface-variant font-body-md text-body-md text-center md:text-left">© 2024 Essential Needs Store. All rights reserved.</p>
+</div>
+</footer>
+<script>
+        // Micro-interactions for gallery
+        const thumbs = document.querySelectorAll('.grid-cols-3 button');
+        thumbs.forEach(thumb => {
+            thumb.addEventListener('click', () => {
+                thumbs.forEach(t => t.classList.replace('border-primary', 'border-outline-variant/30'));
+                thumb.classList.replace('border-outline-variant/30', 'border-primary');
+            });
+        });
+
+        // Sticky Nav scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 20) {
+                nav.classList.add('py-2', 'shadow-sm');
+                nav.classList.remove('py-0');
+            } else {
+                nav.classList.remove('py-2', 'shadow-sm');
+                nav.classList.add('py-0');
+            }
+        });
+    </script>
+</body></html>
