@@ -8,6 +8,13 @@ import https from "https";
 (http.globalAgent as any).keepAlive = false;
 (https.globalAgent as any).keepAlive = false;
 
+function hasCredentials(): boolean {
+  return !!(
+    process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL &&
+    process.env.GOOGLE_PRIVATE_KEY &&
+    process.env.GOOGLE_SHEET_ID
+  );
+}
 
 function getAuth() {
   const email = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL;
@@ -142,24 +149,33 @@ function rowToFAQ(headers: string[], row: string[]): FAQ | null {
 
 /** Ambil semua produk (termasuk yang inactive) langsung dari Google Sheets. */
 export async function getAllProducts(): Promise<Product[]> {
-  const sheetId = getCleanSheetId();
-  const auth = getAuth();
-  const sheets = google.sheets({ version: "v4", auth });
+  if (!hasCredentials()) {
+    console.warn("Warning: Google Sheets credentials are not configured. Returning empty product list.");
+    return [];
+  }
+  try {
+    const sheetId = getCleanSheetId();
+    const auth = getAuth();
+    const sheets = google.sheets({ version: "v4", auth });
 
-  const res = await sheets.spreadsheets.values.get({
-    spreadsheetId: sheetId,
-    range: `products!A1:Z1000`,
-  });
+    const res = await sheets.spreadsheets.values.get({
+      spreadsheetId: sheetId,
+      range: `products!A1:Z1000`,
+    });
 
-  const rows = res.data.values;
-  if (!rows || rows.length < 2) return [];
+    const rows = res.data.values;
+    if (!rows || rows.length < 2) return [];
 
-  const [headerRow, ...dataRows] = rows;
-  const headers = headerRow.map((h) => String(h).trim());
+    const [headerRow, ...dataRows] = rows;
+    const headers = headerRow.map((h) => String(h).trim());
 
-  return dataRows
-    .map((row) => rowToProduct(headers, row as string[]))
-    .filter((p): p is Product => p !== null);
+    return dataRows
+      .map((row) => rowToProduct(headers, row as string[]))
+      .filter((p): p is Product => p !== null);
+  } catch (error) {
+    console.error("Error fetching products from Google Sheets:", error);
+    return [];
+  }
 }
 
 /** Ambil produk yang boleh tampil di katalog (semua kecuali status inactive). */
@@ -191,11 +207,15 @@ export async function getNewArrivals(): Promise<Product[]> {
 }
 
 export async function getAllTestimonials(): Promise<Testimonial[]> {
-  const sheetId = getCleanSheetId();
-  const auth = getAuth();
-  const sheets = google.sheets({ version: "v4", auth });
+  if (!hasCredentials()) {
+    console.warn("Warning: Google Sheets credentials are not configured. Returning empty testimonials list.");
+    return [];
+  }
 
   try {
+    const sheetId = getCleanSheetId();
+    const auth = getAuth();
+    const sheets = google.sheets({ version: "v4", auth });
     const res = await sheets.spreadsheets.values.get({
       spreadsheetId: sheetId,
       range: `testimonials!A1:Z1000`,
@@ -227,11 +247,15 @@ export async function getFeaturedTestimonials(): Promise<Testimonial[]> {
 }
 
 export async function getAllFAQs(): Promise<FAQ[]> {
-  const sheetId = getCleanSheetId();
-  const auth = getAuth();
-  const sheets = google.sheets({ version: "v4", auth });
+  if (!hasCredentials()) {
+    console.warn("Warning: Google Sheets credentials are not configured. Returning empty FAQs list.");
+    return [];
+  }
 
   try {
+    const sheetId = getCleanSheetId();
+    const auth = getAuth();
+    const sheets = google.sheets({ version: "v4", auth });
     const res = await sheets.spreadsheets.values.get({
       spreadsheetId: sheetId,
       range: `faq!A1:Z1000`,
